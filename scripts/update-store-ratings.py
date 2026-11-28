@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
 """Update the App Store and Google Play star ratings shown on ghostlab.icu.
 
-data/store-ratings.json is the source of truth. The rating markup in apps.html
-sits between <!-- store-ratings:<app>:start --> and <!-- store-ratings:<app>:end -->
-and is generated from that file, so do not edit it by hand.
+data/store-ratings.json is the source of truth. The rating markup sits between
+<!-- store-ratings:<app>:start --> and <!-- store-ratings:<app>:end --> on every
+page listed for that app in APPS below, and is generated from that file, so do
+not edit it by hand. The Paranormal Toolkit ratings appear in two places:
+
+  apps.html   the Toolkit card, under its store badges
+  modes.html  the Toolkit page hero, under its store badges
+
+Both get the same block, so one run keeps them in sync.
 
 Run from anywhere (paths are relative to the repo, not the shell):
 
-  python3 scripts/update-store-ratings.py            fetch both stores, write the data file and apps.html
+  python3 scripts/update-store-ratings.py            fetch both stores, write the data file and every page
   python3 scripts/update-store-ratings.py --dry-run  fetch and show what would change, write nothing
-  python3 scripts/update-store-ratings.py --check    offline: exit 1 if apps.html does not match the data file
-  python3 scripts/update-store-ratings.py --render   offline: rewrite apps.html from the data file
+  python3 scripts/update-store-ratings.py --check    offline: exit 1 if any page does not match the data file
+  python3 scripts/update-store-ratings.py --render   offline: rewrite every page from the data file
 
 Standard library only, Python 3.9 or newer. If a fetch or parse fails, or a
 value is missing or out of range, the script exits non-zero before writing
@@ -42,11 +48,13 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "store-ratings.json"
 
 # Apps whose ratings appear on the site, keyed the same way as the data file.
-# To add an app: add it here, add <!-- store-ratings:<key>:start/end --> markers
-# to its card, then run the script without flags.
+# "html" lists every page that shows the app's ratings; each one must carry the
+# <!-- store-ratings:<key>:start/end --> markers exactly once. To add an app or
+# a page: add it here, add the markers where the block should go, then run the
+# script with --render (or without flags to refetch).
 APPS = {
     "toolkit": {
-        "html": "apps.html",
+        "html": ["apps.html", "modes.html"],
         "app_store": {"id": "6791637317", "bundle_id": "com.adkcyber.spectralevp", "country": "us"},
         "google_play": {"package": "com.adkcyber.ghostlab", "hl": "en_US", "gl": "US"},
     },
@@ -330,19 +338,32 @@ def apply_block(page, slug, lines, rel):
     return page[:match.start()] + f"{indent}{start}\n{body}{indent}{end}" + page[match.end():]
 
 
+def html_pages(slug, cfg):
+    """The page paths (relative to the repo) listed for an app."""
+    pages = cfg.get("html")
+    if isinstance(pages, str) or not isinstance(pages, (list, tuple)) or not pages \
+            or not all(isinstance(rel, str) and rel for rel in pages):
+        raise RatingError(f"APPS['{slug}']['html'] must be a non-empty list of page paths")
+    if len(set(pages)) != len(pages):
+        raise RatingError(f"APPS['{slug}']['html'] lists a page more than once")
+    return pages
+
+
 def render_pages(data):
     """{path: (current text, rendered text)} for every page that carries ratings."""
     pages = {}
     for slug, cfg in APPS.items():
-        path = ROOT / cfg["html"]
-        if path not in pages:
-            try:
-                text = path.read_text(encoding="utf-8")
-            except OSError as exc:
-                raise RatingError(f"cannot read {cfg['html']}: {exc}") from None
-            pages[path] = (text, text)
-        current, rendered = pages[path]
-        pages[path] = (current, apply_block(rendered, slug, render_block(slug, data), cfg["html"]))
+        lines = render_block(slug, data)
+        for rel in html_pages(slug, cfg):
+            path = ROOT / rel
+            if path not in pages:
+                try:
+                    text = path.read_text(encoding="utf-8")
+                except OSError as exc:
+                    raise RatingError(f"cannot read {rel}: {exc}") from None
+                pages[path] = (text, text)
+            current, rendered = pages[path]
+            pages[path] = (current, apply_block(rendered, slug, lines, rel))
     return pages
 
 
@@ -391,14 +412,19 @@ def report(fetched, committed):
 
 def cmd_check():
     data = load_data()
-    mismatched = [(p, a, b) for p, (a, b) in render_pages(data).items() if a != b]
+    pages = render_pages(data)
+    mismatched = [(p, a, b) for p, (a, b) in pages.items() if a != b]
     for path, before, after in mismatched:
         show_diff(path, before, after)
     if mismatched:
-        print(f"\n{DATA_PATH.relative_to(ROOT)} and the page do not match. "
-              "Run with --render (or without flags to refetch).", file=sys.stderr)
+        sys.stdout.flush()  # keep the diff above the summary when both go to one terminal or log
+        names = ", ".join(str(path.relative_to(ROOT)) for path, _, _ in mismatched)
+        print(f"\n{names} {'does' if len(mismatched) == 1 else 'do'} not match "
+              f"{DATA_PATH.relative_to(ROOT)}. Run with --render (or without flags to refetch).",
+              file=sys.stderr)
         return 1
-    print(f"ok: the ratings markup matches {DATA_PATH.relative_to(ROOT)}")
+    names = ", ".join(str(path.relative_to(ROOT)) for path in pages)
+    print(f"ok: the ratings markup in {names} matches {DATA_PATH.relative_to(ROOT)}")
     return 0
 
 
@@ -446,11 +472,11 @@ def main(argv=None):
         description="Update the store star ratings on ghostlab.icu from the App Store and Google Play.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true",
-                      help="offline: verify the page matches data/store-ratings.json (exit 1 if not)")
+                      help="offline: verify every page matches data/store-ratings.json (exit 1 if not)")
     mode.add_argument("--dry-run", action="store_true",
                       help="fetch the live ratings and show what would change, write nothing")
     mode.add_argument("--render", action="store_true",
-                      help="offline: rewrite the page from data/store-ratings.json")
+                      help="offline: rewrite every page from data/store-ratings.json")
     parser.add_argument("--timeout", type=float, default=20.0, help="seconds per request (default 20)")
     args = parser.parse_args(argv)
     try:
