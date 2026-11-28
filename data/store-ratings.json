@@ -1,0 +1,16 @@
+{
+  "toolkit": {
+    "app_store": {
+      "rating": 4.7111,
+      "count": 45,
+      "checked_at": "2026-11-28T15:14:58-05:00",
+      "source_url": "https://itunes.apple.com/lookup?id=6791637317&country=us"
+    },
+    "google_play": {
+      "rating": 4.6744184494018555,
+      "count": 138,
+      "checked_at": "2026-11-28T15:14:58-05:00",
+      "source_url": "https://play.google.com/store/apps/details?id=com.adkcyber.ghostlab&hl=en_US&gl=US"
+    }
+  }
+}

@@ -156,6 +156,62 @@
       font-size: 0.85rem;
       color: var(--muted);
     }
+    /* Store star ratings under the Toolkit badges. The markup is generated
+       from data/store-ratings.json by scripts/update-store-ratings.py. The
+       stars are text glyphs filled to the rating by a gradient clipped to
+       the text; browsers without background-clip: text show five full stars
+       next to the number. */
+    .store-ratings {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 12px;
+    }
+    .store-rating {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 6px;
+      font-size: 0.8rem;
+      line-height: 1.25;
+    }
+    .store-rating-stars {
+      filter: drop-shadow(0 0 4px rgba(var(--accent-rgb), 0.35));
+    }
+    .store-rating-stars::before {
+      content: "\2605\2605\2605\2605\2605";
+      display: inline-block;
+      letter-spacing: 0;
+      color: var(--accent);
+    }
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .store-rating-stars::before {
+        background: linear-gradient(90deg, var(--accent) calc(var(--rating, 5) * 20%), var(--faint) 0);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+    .store-rating-value {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .store-rating-count { color: var(--muted); }
+    .store-rating-store {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .sphere-card .store-ratings-asof {
+      margin: 0;
+      font-size: 0.72rem;
+      color: var(--faint);
+    }
   </style>
 </head>
 <body>
@@ -222,6 +278,24 @@
                   <img src="assets/store/get-it-on-google-play.png?v=20261002-cache" width="135" height="40" alt="Get it on Google Play" />
                 </a>
               </div>
+              <!-- Generated from data/store-ratings.json by scripts/update-store-ratings.py. Do not edit by hand. -->
+              <!-- store-ratings:toolkit:start -->
+              <div class="store-ratings">
+                <div class="store-rating store-rating-apple" role="img" aria-label="4.7 out of 5 stars, 45 ratings on the App Store">
+                  <span class="store-rating-stars" style="--rating: 4.7" aria-hidden="true"></span>
+                  <span class="store-rating-value">4.7</span>
+                  <span class="store-rating-count">(45 ratings)</span>
+                  <span class="store-rating-store">App Store</span>
+                </div>
+                <div class="store-rating store-rating-play" role="img" aria-label="4.7 out of 5 stars, 138 ratings on Google Play">
+                  <span class="store-rating-stars" style="--rating: 4.7" aria-hidden="true"></span>
+                  <span class="store-rating-value">4.7</span>
+                  <span class="store-rating-count">(138 ratings)</span>
+                  <span class="store-rating-store">Google Play</span>
+                </div>
+                <p class="store-ratings-asof">Ratings as of <time datetime="2026-11-28">Nov 28, 2026</time></p>
+              </div>
+              <!-- store-ratings:toolkit:end -->
             </div>
             <div class="qr-row" aria-label="Scan to install on your phone">
               <figure class="qr-tile">

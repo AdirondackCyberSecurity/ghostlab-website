@@ -84,3 +84,25 @@ Privacy Policy URL:
 
 - **App Store:** https://apps.apple.com/us/app/ghostlab-paranormal-toolkit/id6791637317
 - **Google Play:** https://play.google.com/store/apps/details?id=com.adkcyber.ghostlab
+
+## Store ratings (Toolkit card on the apps page)
+
+The Paranormal Toolkit card on `/apps.html` shows its App Store and Google Play star rating and rating count. The numbers live in `data/store-ratings.json`. The markup between `<!-- store-ratings:toolkit:start -->` and `<!-- store-ratings:toolkit:end -->` in `apps.html` is generated from that file, so don't edit it by hand.
+
+To refresh them (Python 3.9 or newer, no packages):
+
+```bash
+python3 scripts/update-store-ratings.py --dry-run   # fetch and show the change, write nothing
+python3 scripts/update-store-ratings.py             # fetch, then write data/store-ratings.json and apps.html
+python3 scripts/update-store-ratings.py --check     # offline: exit 1 if apps.html doesn't match the data file
+```
+
+The script reads the public iTunes lookup API and the JSON-LD on the public Play listing (US store). If a fetch fails or a value is missing, it exits non-zero and writes nothing. `--render` rewrites the page from the data file without fetching. To hide a store, set its `rating` and `count` to `null`.
+
+Then:
+
+1. Commit `data/store-ratings.json` and `apps.html` together.
+2. Bump `?v=` only if you also changed `styles.css`, `site.js`, or an asset (rule above). The ratings markup and its CSS live in `apps.html`, which has no `?v=`.
+3. After the deploy, purge `https://ghostlab.icu/apps.html` in Cloudflare so the new numbers show.
+
+Don't add AggregateRating structured data for these numbers.
