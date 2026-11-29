@@ -33,10 +33,10 @@
 
 <p style="margin:0 0 1rem"><a href="index.html">← GhostLab home</a> · <a href="support.html">Support</a></p>
 <h1>GhostLab: GridSight Privacy Policy</h1>
-<p class="updated">Effective date: November 21, 2026 · Applies to the iOS and Android apps “GhostLab: GridSight”</p>
+<p class="updated">Effective date: November 28, 2026 · Applies to the iOS and Android apps “GhostLab: GridSight”</p>
 
 <p>GhostLab: GridSight lays a grid of dots over your room and logs a break when something
-interrupts it. It has no user accounts and no servers of our own. On iPhone and Android, the app counts how it is used through Google Analytics for Firebase, described under Usage statistics, and sends a report if it crashes, described under Crash reports. Everything it records stays on your device unless you choose to share it.</p>
+interrupts it. It has no user accounts and no servers of our own. On iPhone and Android, the app counts how it is used through Google Analytics for Firebase, described under Usage statistics, sends a report if it crashes, described under Crash reports, and measures how smoothly it runs, described under Performance data. Everything it records stays on your device unless you choose to share it.</p>
 
 <h2>Summary</h2>
 <ul>
@@ -44,6 +44,10 @@ interrupts it. It has no user accounts and no servers of our own. On iPhone and 
   <li><strong>Crash reports.</strong> If the app crashes, a technical report of what the app’s code was doing
       goes to Firebase Crashlytics so we can fix it. Like the usage statistics, it is never sent from the
       European Economic Area, the United Kingdom, or Switzerland.</li>
+  <li><strong>Performance data.</strong> Measurements of how smoothly the app runs, such as how quickly its
+      screens draw and how much memory it uses, go to Firebase Performance Monitoring so we can make it
+      faster. Like the usage statistics, they are never sent from the European Economic Area, the United
+      Kingdom, or Switzerland.</li>
   <li><strong>The camera watches the room on your device.</strong> When a break is logged, the app can save photos and a clip to its own storage. You can turn both off.</li>
   <li><strong>The microphone is used only for clip sound.</strong> You can turn it off.</li>
   <li><strong>Your location is never used.</strong></li>
@@ -120,17 +124,28 @@ happens to it.</p>
 <p>Crash reports never include camera frames, your photos, clips or their sound, your break log, anything you type, or your location. Rarely, an error message in a report can include the name of a file the app was opening when it crashed.</p>
 <p>Crash reports follow the same rule as the usage statistics: they start switched off every time the app opens, turn on only after the same country check, and are never sent from the European Economic Area, the United Kingdom, or Switzerland. A report that hasn’t been sent yet waits on your phone until a later launch passes the check, and is deleted if the check turns crash reports off while the app is open. Google processes crash reports for us as a service provider and deletes them automatically after 90 days.</p>
 
+<h2 id="performance">Performance data</h2>
+<p>GhostLab: GridSight uses <a href="https://firebase.google.com/support/privacy">Firebase Performance Monitoring</a> on iPhone and Android so we can find what makes the app slow and fix it. It measures:</p>
+<ul>
+  <li>How smoothly each screen draws, including slow or frozen frames, and how long the app stays open and in the background.</li>
+  <li>In a small sample of sessions, how much processor time and memory the app uses.</li>
+  <li>Phone and app details: phone model, iOS or Android version, app version, screen orientation, memory and storage size, language setting, mobile carrier, and whether the phone is on Wi-Fi or mobile data. Google works out the country from the connection’s IP address.</li>
+  <li>An installation identifier that Firebase creates for the app on your phone. It is not linked to your name, your Apple or Google account, or your phone’s advertising identifier, and it resets if you delete the app (or, on Android, clear its data).</li>
+</ul>
+<p>Performance data never includes camera frames, your photos, clips or their sound, your break log, or anything you type. The app does not time its internet requests, so no web address it visits is recorded.</p>
+<p>Performance data follows the same rule as the usage statistics: it starts switched off every time the app opens, turns on only after the same country check, and is never sent from the European Economic Area, the United Kingdom, or Switzerland. Measurements not sent yet are sent only by a later launch that passes the check. When it turns on, Performance Monitoring also fetches its own settings from Google. Google processes performance data for us as a service provider and deletes it automatically: the parts tied to an IP address after 30 days, and the rest after 60 days.</p>
+
 <h2>What we do not do</h2>
 <ul>
   <li>We do not sell personal data.</li>
-  <li>We do not run advertising SDKs or trackers. The app’s only analytics are the usage statistics and crash reports described above.</li>
+  <li>We do not run advertising SDKs or trackers. The app’s only analytics are the usage statistics, crash reports and performance data described above.</li>
   <li>We do not upload your photos, clips, sound, or sessions.</li>
   <li>We do not use your location.</li>
 </ul>
 
 <h2>Children</h2>
 <p>The app carries the age rating shown on its store page. We do not knowingly collect personal
-information from children, and the app collects no personal information from anyone. The app’s usage statistics and crash reports are described above.</p>
+information from children, and the app collects no personal information from anyone. The app’s usage statistics, crash reports and performance data are described above.</p>
 
 <h2>Changes</h2>
 <p>If our practices change, we will update this page and the effective date above before the

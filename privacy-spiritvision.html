@@ -33,7 +33,7 @@
 
 <p style="margin:0 0 1rem"><a href="index.html">← GhostLab home</a> · <a href="support.html">Support</a></p>
 <h1>GhostLab: Spirit Vision Privacy Policy</h1>
-<p class="updated">Effective date: November 26, 2026 · Applies to the iOS and Android apps “GhostLab: Spirit Vision”</p>
+<p class="updated">Effective date: November 28, 2026 · Applies to the iOS and Android apps “GhostLab: Spirit Vision”</p>
 
 <p>Spirit Vision is an experimental, AI-powered investigative tool. To generate an image during a
 session, it sends a text summary of the moment to GhostLab’s server and two outside AI services.
@@ -49,7 +49,7 @@ as well: it says what is different there, including what Google receives.</p>
   <li><strong>During a session, text goes to AI services.</strong> Sensor changes, the names of sounds, whether you seem to be in a car, indoors or outdoors, the place and the room you chose, your local time and a short memory of the session go to Anthropic, and an image description goes to Runware.</li>
   <li><strong>GhostLab keeps very little of what is sent.</strong> Your sound names, sensor changes, chosen place and room, local time and the written memory of the session pass through our server and are never written to its storage. Our server stores your time zone offset with your daily count, and its service logs, kept for up to 7 days, note how often the sensors were firing, whether you seemed to be in a car, indoors or outdoors, and the kind of vision with a one-word label.</li>
   <li><strong>The camera is never used, and the location your phone reads stays on your phone.</strong> During a session the app uses it to tell whether you seem to be in a car, indoors or outdoors, and only that one word is sent.</li>
-  <li><strong>No third-party ads and no tracking.</strong> We do not sell personal data. On iPhone and Android, the app counts how it is used through Google Analytics for Firebase, described under <a href="#usage-statistics">Usage statistics</a>, and sends a report if it crashes, described under <a href="#crash-reports">Crash reports</a>. Neither sends what a session contains.</li>
+  <li><strong>No third-party ads and no tracking.</strong> We do not sell personal data. On iPhone and Android, the app counts how it is used through Google Analytics for Firebase, described under <a href="#usage-statistics">Usage statistics</a>, sends a report if it crashes, described under <a href="#crash-reports">Crash reports</a>, and measures how smoothly it runs, described under <a href="#performance">Performance data</a>. None of them sends what a session contains.</li>
   <li><strong>No sign-in.</strong> The app uses a random account number that names nobody.</li>
 </ul>
 
@@ -227,6 +227,17 @@ use the app. Then Google deletes them automatically.</p>
 <p>Crash reports follow the same rule as the usage statistics: they start switched off every time the app opens, turn on only after the same country check, and are never sent from the European Economic Area, the United Kingdom, or Switzerland. A report that hasn’t been sent yet waits on your phone until a later launch passes the check, and is deleted if the check turns crash reports off while the app is open. Google processes crash reports for us as a service provider and deletes them automatically after 90 days.</p>
 <p>Like the usage statistics, crash reports carry no name, email address, order number or account number, so we have no way to find yours on request, and Delete my data does not reach them.</p>
 
+<h2 id="performance">Performance data</h2>
+<p>Spirit Vision uses <a href="https://firebase.google.com/support/privacy">Firebase Performance Monitoring</a> on iPhone and Android so we can find what makes the app slow and fix it. It measures:</p>
+<ul>
+  <li>How smoothly each screen draws, including slow or frozen frames, and how long the app stays open and in the background.</li>
+  <li>In a small sample of sessions, how much processor time and memory the app uses.</li>
+  <li>Phone and app details: phone model, iOS or Android version, app version, screen orientation, memory and storage size, language setting, mobile carrier, and whether the phone is on Wi-Fi or mobile data. Google works out the country from the connection’s IP address.</li>
+  <li>An installation identifier that Firebase creates for the app on your phone. It is not linked to your name, your Apple or Google account, or your phone’s advertising identifier, and it resets if you delete the app, or on Android if you clear its storage.</li>
+</ul>
+<p>Performance data never includes what a session contains: sensor readings, sound names, the car, indoors or outdoors word, your local time, visions or their pictures, your recordings or snapshots, reports, your account number, or anything you type. The app does not time its internet requests, so no web address it visits is recorded.</p>
+<p>Performance data follows the same rule as the usage statistics: it starts switched off every time the app opens, turns on only after the same country check, and is never sent from the European Economic Area, the United Kingdom, or Switzerland. Measurements not sent yet are sent only by a later launch that passes the check. When it turns on, Performance Monitoring also fetches its own settings from Google. Google processes performance data for us as a service provider and deletes it automatically: the parts tied to an IP address after 30 days, and the rest after 60 days.</p>
+
 <h2 id="android">On Android</h2>
 <p>The Android app sends the same session summary to the same services, under the same permission, and
 everything above applies to it, except for the differences below. Where this page mentions your
@@ -249,7 +260,7 @@ iPhone, read your Android phone.</p>
       Google Play’s rating card, all through Google Play services on your phone. Google handles what
       passes through them under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
       The rating card doesn’t tell the app whether anyone rated it, and a rating or review left on Google Play
-      shows there like any other Play review. No session summary goes to Google. The usage statistics described under <a href="#usage-statistics">Usage statistics</a> go to Google Analytics for Firebase, and the crash reports described under <a href="#crash-reports">Crash reports</a> go to Firebase Crashlytics.</li>
+      shows there like any other Play review. No session summary goes to Google. The usage statistics described under <a href="#usage-statistics">Usage statistics</a> go to Google Analytics for Firebase, the crash reports described under <a href="#crash-reports">Crash reports</a> go to Firebase Crashlytics, and the performance data described under <a href="#performance">Performance data</a> goes to Firebase Performance Monitoring.</li>
   <li><strong>Usage statistics.</strong> The Android app sends the usage statistics described under <a href="#usage-statistics">Usage statistics</a>. Its identifier also resets if you clear the app’s storage. It does not collect the Android advertising ID: the permission is removed from the app and collection is switched off.</li>
   <li><strong>What is sent outside a session.</strong> The app contacts our server when it starts or comes
       to the front and each time a session starts, with your account number, your key’s signature, your
@@ -288,7 +299,7 @@ iPhone, read your Android phone.</p>
 <h2>What we do not do</h2>
 <ul>
   <li>We do not sell personal data.</li>
-  <li>We do not run advertising SDKs or trackers. The app’s only analytics are the usage statistics and crash reports described under <a href="#usage-statistics">Usage statistics</a> and <a href="#crash-reports">Crash reports</a>.</li>
+  <li>We do not run advertising SDKs or trackers. The app’s only analytics are the usage statistics, crash reports and performance data described under <a href="#usage-statistics">Usage statistics</a>, <a href="#crash-reports">Crash reports</a> and <a href="#performance">Performance data</a>.</li>
   <li>We do not upload your audio, recordings or snapshots.</li>
   <li>We do not use the camera, and the location your phone reads never leaves it. Your IP address and time zone offset can still show a rough area, as described under Who receives it.</li>
 </ul>
