@@ -43,15 +43,16 @@
 
 <p style="margin:0 0 1rem"><a href="index.html">← GhostLab home</a> · <a href="support.html">Support</a></p>
 <h1>GhostLab Privacy Policy</h1>
-<p class="updated">Effective date: November 21, 2026 · Applies to “GhostLab: Paranormal Toolkit” on iOS and Android (formerly SpectralEVP)</p>
+<p class="updated">Effective date: November 28, 2026 · Applies to “GhostLab: Paranormal Toolkit” on iOS and Android (formerly SpectralEVP)</p>
 
 <p>GhostLab is built to be private by design. There are no user accounts, no advertising, and no servers
 of our own. Your investigation recordings, videos, notes, and settings are stored only on your device
-unless <em>you</em> choose to export or share them. Three things leave your phone on their own: a
+unless <em>you</em> choose to export or share them. Four things leave your phone on their own: a
 purchase-attribution signal that credits the creator who referred a sale, described under
 <a href="#affiliate">Affiliate attribution</a>, usage statistics that show us
 which tools people use, described under <a href="#usage-statistics">Usage statistics</a>, and a report
-when the app crashes, described under <a href="#crash-reports">Crash reports</a>.</p>
+when the app crashes, described under <a href="#crash-reports">Crash reports</a>, and measurements of how
+smoothly the app runs, described under <a href="#performance">Performance data</a>.</p>
 
 <h2>Summary</h2>
 <ul>
@@ -64,6 +65,10 @@ when the app crashes, described under <a href="#crash-reports">Crash reports</a>
   <li><strong>Crash reports.</strong> If the app crashes, a technical report of what the app’s code was doing
       goes to Firebase Crashlytics so we can fix it. Like the usage statistics, it is never sent from the
       European Economic Area, the United Kingdom, or Switzerland.</li>
+  <li><strong>Performance data.</strong> Measurements of how smoothly the app runs, such as how quickly its
+      screens draw and how much memory it uses, go to Firebase Performance Monitoring so we can make it
+      faster. Like the usage statistics, they are never sent from the European Economic Area, the United
+      Kingdom, or Switzerland.</li>
   <li><strong>Everything stays on your device</strong> unless you export, share, or save it somewhere yourself.</li>
   <li><strong>Tags you send carry a location.</strong> A <a href="#tags">shared tag</a> link holds the spot’s
       exact location and your name. It goes only to the people you send it to, and never to us.</li>
@@ -182,9 +187,20 @@ them automatically.</p>
 <p>Crash reports never include your recordings, video, photos, or transcripts, or anything you type or say. Rarely, an error message in a report can include the name of a file the app was opening when it crashed.</p>
 <p>Crash reports follow the same rule as the usage statistics: they start switched off every time the app opens, turn on only after the same country check, and are never sent from the European Economic Area, the United Kingdom, or Switzerland. A report that hasn’t been sent yet waits on your device until a later launch passes the check, and is deleted if the check turns crash reports off while the app is open. Google processes crash reports for us as a service provider and deletes them automatically after 90 days.</p>
 
+<h2 id="performance">Performance data</h2>
+<p>GhostLab: Paranormal Toolkit uses <a href="https://firebase.google.com/support/privacy">Firebase Performance Monitoring</a> on iPhone, iPad, and Android so we can find what makes the app slow and fix it. It measures:</p>
+<ul>
+  <li>How smoothly each screen draws, including slow or frozen frames, and how long the app stays open and in the background.</li>
+  <li>In a small sample of sessions, how much processor time and memory the app uses.</li>
+  <li>Device and app details: device model, iOS, iPadOS, or Android version, app version, screen orientation, memory and storage size, language setting, mobile carrier, and whether the device is on Wi-Fi or mobile data. Google works out the country from the connection’s IP address.</li>
+  <li>An installation identifier that Firebase creates for the app on your device. It is not linked to your name, your Apple or Google account, or your device’s advertising identifier, and it resets if you delete the app (or, on Android, clear its data).</li>
+</ul>
+<p>Performance data never includes your recordings, video, photos, or transcripts, or anything you type or say. The app does not time its internet requests, so no web address it visits is recorded.</p>
+<p>Performance data follows the same rule as the usage statistics: it starts switched off every time the app opens, turns on only after the same country check, and is never sent from the European Economic Area, the United Kingdom, or Switzerland. Measurements not sent yet are sent only by a later launch that passes the check. When it turns on, Performance Monitoring also fetches its own settings from Google. Google processes performance data for us as a service provider and deletes it automatically: the parts tied to an IP address after 30 days, and the rest after 60 days.</p>
+
 <h2>Data sharing</h2>
 <p>We do not sell or rent personal data to anyone. Two services receive information from the app:
-GoMarketMe receives the affiliate attribution described above so creators can be paid, and Google receives the usage statistics and crash reports described above and processes them for us. Apple and
+GoMarketMe receives the affiliate attribution described above so creators can be paid, and Google receives the usage statistics, crash reports and performance data described above and processes them for us. Apple and
 Google handle your payment and tell us only whether you own Pro.</p>
 <p>Everything else leaves your device only through actions you take yourself: exporting a session package,
 generating and sharing a PDF report, saving a video to Photos, sending a tag link to a friend, reporting
@@ -199,7 +215,7 @@ or the friend removes them, because a link that has been sent can’t be called 
 <p>The affiliate attribution records held by GoMarketMe are kept while they are needed to calculate
 creator payouts and to meet tax and accounting obligations. You can ask us to delete them at any time.
 See <a href="data-deletion.html">Data deletion requests</a> for how to do that.</p>
-<p>The recorded usage statistics are deleted automatically after 2 months, and the identifier 2 months after you last use the app. Crash reports are deleted automatically after 90 days. Deleting the app (or, on Android, clearing its storage) removes both identifiers from your device.</p>
+<p>The recorded usage statistics are deleted automatically after 2 months, and the identifier 2 months after you last use the app. Crash reports are deleted automatically after 90 days. Performance data is deleted automatically after 60 days, and the parts tied to an IP address after 30 days. Deleting the app (or, on Android, clearing its storage) removes these identifiers from your device.</p>
 
 <h2>Children</h2>
 <p>GhostLab is rated 9+ for infrequent horror/fear themes and is not directed at children under 13.
