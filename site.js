@@ -339,11 +339,12 @@
   // left alone. Token scheme: ghostlab-growth/specs/ios-campaign-links.md.
   (function addCampaignTokens() {
     var PROVIDER_TOKEN = "129105815";
-    var GHOSTLAB_APP_IDS = ["6791637317", "6814995715", "6814905065", "6829826059", "6829851073", "6832658935"];
+    var GHOSTLAB_APP_IDS = ["6791637317", "6814995715", "6814905065", "6829826059", "6829851073", "6832658935", "6841075846"];
     var PAGE_TOKENS = {
       "": "site-home", "index": "site-home", "apps": "site-apps",
       "dead-channel": "site-dead-channel", "spirit-detector": "site-spirit-detector",
       "spirit-vision": "site-spirit-vision", "gridsight": "site-gridsight", "demon-box": "site-demon-box",
+      "mystic": "site-mystic",
       "ghostlab-vs-ghosttube": "site-compare", "spirit-box-apps": "site-compare"
     };
     var page = (window.location.pathname || "").replace(/^.*\//, "").replace(/\.html$/, "");

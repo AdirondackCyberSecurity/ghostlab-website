@@ -3,6 +3,7 @@ https://ghostlab.icu/apps.html
 https://ghostlab.icu/spirit-vision.html
 https://ghostlab.icu/gridsight.html
 https://ghostlab.icu/demon-box.html
+https://ghostlab.icu/mystic.html
 https://ghostlab.icu/spirit-detector.html
 https://ghostlab.icu/dead-channel.html
 https://ghostlab.icu/tutorial.html
@@ -20,3 +21,4 @@ https://ghostlab.icu/privacy-spiritvision.html
 https://ghostlab.icu/privacy-gridsight.html
 https://ghostlab.icu/privacy-signal.html
 https://ghostlab.icu/privacy-demonbox.html
+https://ghostlab.icu/privacy-mystic.html
