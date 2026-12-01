@@ -143,59 +143,57 @@
       .hh-visual.hh-six .hh-phone .phone-screen { border-radius: 16px; }
       .hh-visual.hh-six .phone-notch { display: none; }
     }
-    /* Holiday look announcement for the Toolkit, in the holiday palette:
-       deep green, cranberry red, candle gold. It takes the place of the
-       site-wide Quiet Hours strip on the home page only, so the strip site.js
-       injects is hidden here. */
-    body.home .quiet-banner:not(.yule-announce) { display: none; }
-    .quiet-banner.yule-announce {
+    /* GhostLab Mystic teaser strip. Takes the place of the site-wide Quiet Hours
+       strip on the home page only, so the strip site.js injects stays hidden here. */
+    body.home .quiet-banner:not(.mystic-teaser) { display: none; }
+    .quiet-banner.mystic-teaser {
       gap: 16px;
       padding: 14px 18px;
-      border-color: rgba(232, 193, 106, 0.5);
-      background: linear-gradient(90deg, rgba(24, 92, 60, 0.5), rgba(16, 60, 42, 0.32) 55%, rgba(150, 28, 52, 0.26));
+      border-color: rgba(61, 255, 168, 0.38);
+      background: linear-gradient(90deg, rgba(61, 255, 168, 0.12), rgba(14, 21, 34, 0.72) 55%, rgba(61, 255, 168, 0.06));
+      box-shadow: 0 0 28px rgba(61, 255, 168, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
-    .yule-announce-icon {
+    .quiet-banner.mystic-teaser .quiet-banner-text { min-width: 0; }
+    .mystic-teaser-icon {
       flex: 0 0 auto;
       width: 56px;
       height: 56px;
       border-radius: 13px;
-      border: 1px solid rgba(232, 193, 106, 0.55);
-      box-shadow: 0 0 18px rgba(232, 193, 106, 0.2);
+      border: 1px solid rgba(61, 255, 168, 0.45);
+      box-shadow: 0 0 18px rgba(61, 255, 168, 0.22);
     }
-    .yule-announce-title {
+    .mystic-teaser-title {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 4px 10px;
-      margin: 0 0 6px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
+      margin: 0 0 5px;
       font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       line-height: 1.35;
-      color: #f3d58a;
+      color: var(--text);
     }
-    .yule-announce-copy { margin: 0; color: rgba(255, 255, 255, 0.84); }
-    .quiet-banner.yule-announce a { color: #f3d58a; }
-    .quiet-banner.yule-announce a:hover { color: var(--text); }
-    .quiet-banner.yule-announce a:focus-visible { outline-color: #f3d58a; }
-    .yule-announce-setting { color: var(--text); font-weight: 600; }
-    .yule-announce-tag {
+    .mystic-teaser-brand {
+      color: var(--accent);
+      text-shadow: 0 0 16px var(--accent-glow), 0 0 28px rgba(61, 255, 168, 0.24);
+    }
+    .mystic-teaser-copy { margin: 0; color: rgba(255, 255, 255, 0.84); }
+    .mystic-teaser-tag {
       padding: 1px 9px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 150, 165, 0.35);
-      background: #8c1c32;
-      color: #fff;
-      font-family: var(--font);
-      font-style: normal;
+      border: 1px solid rgba(61, 255, 168, 0.35);
+      background: var(--accent-dim);
+      color: var(--accent);
       font-size: 0.78rem;
       font-weight: 700;
       line-height: 1.5;
       white-space: nowrap;
     }
     @media (max-width: 560px) {
-      .quiet-banner.yule-announce { gap: 12px; padding: 12px 14px; }
-      .yule-announce-icon { width: 44px; height: 44px; border-radius: 10px; }
-      .yule-announce-title { font-size: 0.98rem; }
+      .quiet-banner.mystic-teaser { gap: 12px; padding: 12px 14px; }
+      .mystic-teaser-icon { width: 44px; height: 44px; border-radius: 10px; }
+      .mystic-teaser-title { font-size: 0.98rem; }
     }
     /* Explore: the three newest apps share the first row. On the two-column
        tablet grid, Demon Box spans the row so the nine cards stay even. */
@@ -247,12 +245,12 @@
       </div>
     </header>
 
-    <!-- Toolkit holiday look, December 1, 2026. Same spot the Quiet Hours strip had on this page. -->
-    <aside class="quiet-banner yule-announce" aria-label="A holiday look for GhostLab: Paranormal Toolkit arrives December 1">
-      <img class="yule-announce-icon" src="assets/yuletide/lantern.webp?v=20261128-yule" width="56" height="56" alt="" />
+    <!-- Upcoming GhostLab Mystic teaser. Same spot the Quiet Hours strip had on this page. -->
+    <aside class="quiet-banner mystic-teaser" aria-label="GhostLab Mystic is coming soon">
+      <img class="mystic-teaser-icon" src="assets/mystic/mystic-icon.png?v=20261201-mystic" width="56" height="56" alt="" />
       <div class="quiet-banner-text">
-        <p class="yule-announce-title"><span>A holiday look arrives December 1.</span> <span class="yule-announce-tag">Free for everyone.</span></p>
-        <p class="yule-announce-copy"><a href="modes.html">GhostLab: Paranormal Toolkit</a> gets an optional holiday look on iPhone, iPad and Android. Update the app, then turn it on in Settings under <span class="yule-announce-setting">Holiday look</span>.</p>
+        <p class="mystic-teaser-title"><span><span class="mystic-teaser-brand">GhostLab</span> Mystic</span> <span class="mystic-teaser-tag">Coming soon</span></p>
+        <p class="mystic-teaser-copy">An experimental instrument and tool for mystic practice, built for mediums and sensitives. Tarot, Oracle with Numerology and Astrology, Palmistry, Eight Ball, Night Glide and Tarot Yes or No.</p>
       </div>
     </aside>
 
