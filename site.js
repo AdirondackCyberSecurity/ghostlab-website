@@ -9,8 +9,9 @@
   // Dismissal lasts for this tab session only.
   (function mountQuietHoursBanner() {
     var DISMISS_KEY = "ghostlab.quiet-hours.dismissed";
+    var dismissed = false;
     try {
-      if (window.sessionStorage && sessionStorage.getItem(DISMISS_KEY) === "1") return;
+      dismissed = Boolean(window.sessionStorage && sessionStorage.getItem(DISMISS_KEY) === "1");
     } catch (e) { /* keep the banner if storage is blocked */ }
 
     var path = window.location.pathname || "";
@@ -18,6 +19,26 @@
 
     var wrap = document.querySelector(".wrap");
     if (!wrap) return;
+
+    function wireDismiss(bannerEl, dismissBtn) {
+      if (!dismissBtn) return;
+      dismissBtn.addEventListener("click", function () {
+        try { sessionStorage.setItem(DISMISS_KEY, "1"); } catch (e) { /* still hide it */ }
+        bannerEl.remove();
+      });
+    }
+
+    var existing = wrap.querySelector(".quiet-banner:not(.mystic-teaser)");
+    if (existing) {
+      if (dismissed) {
+        existing.remove();
+        return;
+      }
+      wireDismiss(existing, existing.querySelector(".quiet-banner-dismiss"));
+      return;
+    }
+
+    if (dismissed) return;
 
     var banner = document.createElement("aside");
     banner.className = "quiet-banner";
@@ -38,10 +59,7 @@
     dismiss.className = "quiet-banner-dismiss";
     dismiss.setAttribute("aria-label", "Dismiss Quiet Hours notice");
     dismiss.textContent = "Dismiss";
-    dismiss.addEventListener("click", function () {
-      try { sessionStorage.setItem(DISMISS_KEY, "1"); } catch (e) { /* still hide it */ }
-      banner.remove();
-    });
+    wireDismiss(banner, dismiss);
     banner.appendChild(dismiss);
 
     var nav = document.getElementById("nav");
