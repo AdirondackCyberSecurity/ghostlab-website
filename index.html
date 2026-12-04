@@ -190,10 +190,25 @@
       line-height: 1.5;
       white-space: nowrap;
     }
+    .hero-home-actions {
+      gap: 14px 12px;
+      margin-bottom: 18px;
+    }
+    .hero-store-badges {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 10px;
+    }
     @media (max-width: 560px) {
       .quiet-banner.mystic-teaser { gap: 12px; padding: 12px 14px; }
       .mystic-teaser-icon { width: 44px; height: 44px; border-radius: 10px; }
       .mystic-teaser-title { font-size: 0.98rem; }
+      .mystic-teaser-copy a { display: block; margin-top: 4px; }
+      body.home .hero { padding-top: 18px; gap: 22px; }
+      body.home .hero-copy .lede { margin-bottom: 18px; }
+      .hero-home-actions { margin-bottom: 6px; gap: 12px; }
     }
     /* Explore: the three newest apps share the first row. On the two-column
        tablet grid, Demon Box spans the row so the nine cards stay even. */
@@ -284,8 +299,16 @@
             <span class="hero-lede-tools">Spirit box, LiDAR, AI visions, a grid that logs every break, or the full Investigate kit.</span>
             <span class="hero-lede-privacy">GhostLab has the app. You decide what it means.</span>
           </p>
-          <div class="hero-actions">
+          <div class="hero-actions hero-home-actions">
             <a class="btn btn-primary" href="apps.html">Browse the apps</a>
+            <div class="hero-store-badges">
+              <a class="store-badge store-badge-apple" href="https://apps.apple.com/us/app/ghostlab-paranormal-toolkit/id6791637317" target="_blank" rel="noopener noreferrer">
+                <img src="assets/store/download-on-the-app-store.svg?v=20261002-cache" width="120" height="40" alt="Download GhostLab: Paranormal Toolkit on the App Store" />
+              </a>
+              <a class="store-badge store-badge-play" href="https://play.google.com/store/apps/details?id=com.adkcyber.ghostlab" target="_blank" rel="noopener noreferrer">
+                <img src="assets/store/get-it-on-google-play.png?v=20261002-cache" width="135" height="40" alt="Get GhostLab: Paranormal Toolkit on Google Play" />
+              </a>
+            </div>
           </div>
         </div>
 
@@ -519,10 +542,13 @@
             <div>
               <img class="download-family-icon" src="assets/sphere/spiritvision.png?v=20261106-sv" width="64" height="64" alt="Spirit Vision app icon" loading="lazy" />
               <h3>Spirit Vision</h3>
-              <p>An experimental, AI-powered tool for iPhone and iPad.</p>
+              <p>An experimental, AI-powered investigative tool for iPhone, iPad, and Android.</p>
               <div class="hero-actions">
                 <a class="store-badge store-badge-apple" data-store-keep href="https://apps.apple.com/us/app/ghostlab-spirit-vision/id6829826059" target="_blank" rel="noopener noreferrer">
                   <img src="assets/store/download-on-the-app-store.svg?v=20261002-cache" width="120" height="40" alt="Download GhostLab: Spirit Vision on the App Store" />
+                </a>
+                <a class="store-badge store-badge-play" data-store-keep href="https://play.google.com/store/apps/details?id=com.adkcyber.ghostlab.spiritvision" target="_blank" rel="noopener noreferrer">
+                  <img src="assets/store/get-it-on-google-play.png?v=20261002-cache" width="135" height="40" alt="Get GhostLab: Spirit Vision on Google Play" />
                 </a>
               </div>
             </div>
@@ -536,6 +562,19 @@
                 </a>
                 <a class="store-badge store-badge-play" data-store-keep href="https://play.google.com/store/apps/details?id=com.adkcyber.ghostlab.gridsight" target="_blank" rel="noopener noreferrer">
                   <img src="assets/store/get-it-on-google-play.png?v=20261002-cache" width="135" height="40" alt="Get GhostLab: GridSight on Google Play" />
+                </a>
+              </div>
+            </div>
+            <div>
+              <img class="download-family-icon" src="assets/sphere/demonbox.png?v=20261116-demonbox" width="64" height="64" alt="Demon Box app icon" loading="lazy" />
+              <h3>Demon Box</h3>
+              <p>A spirit box instrument with a ring of runes, for iPhone, iPad, and Android.</p>
+              <div class="hero-actions">
+                <a class="store-badge store-badge-apple" data-store-keep href="https://apps.apple.com/us/app/ghostlab-demon-box/id6832658935" target="_blank" rel="noopener noreferrer">
+                  <img src="assets/store/download-on-the-app-store.svg?v=20261002-cache" width="120" height="40" alt="Download GhostLab: Demon Box on the App Store" />
+                </a>
+                <a class="store-badge store-badge-play" data-store-keep href="https://play.google.com/store/apps/details?id=com.adkcyber.ghostlab.spiritspeak" target="_blank" rel="noopener noreferrer">
+                  <img src="assets/store/get-it-on-google-play.png?v=20261002-cache" width="135" height="40" alt="Get GhostLab: Demon Box on Google Play" />
                 </a>
               </div>
             </div>
