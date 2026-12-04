@@ -351,29 +351,51 @@
     a.setAttribute("target", "_blank");
     a.setAttribute("rel", "noopener noreferrer");
   });
-  // App Store campaign tokens. pt is GhostLab's App Store Connect provider token (the same for every
-  // link), ct names the page that sent the visitor. App Store Connect then credits first downloads
-  // and proceeds to that page. Only GhostLab apps get tokens; links to other developers' apps are
-  // left alone. Token scheme: ghostlab-growth/specs/ios-campaign-links.md.
+  // App Store and Google Play campaign tokens. pt is GhostLab's App Store Connect provider token
+  // (the same for every link), ct names the page or Facebook referrer that sent the visitor.
+  // Only GhostLab apps get tokens; links to other developers' apps are left alone.
+  // Token scheme: ghostlab-growth/specs/ios-campaign-links.md.
+  var FB_REF_KEY = "ghostlab.ref.facebook";
+  var isFacebookVisit = (function detectFacebookVisit() {
+    var matched = false;
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      var src = (params.get("utm_source") || "").toLowerCase();
+      if (src === "facebook" || src === "fb") matched = true;
+    } catch (e) { /* ignore */ }
+    if (!matched && document.referrer) {
+      try {
+        var host = new URL(document.referrer).hostname.toLowerCase();
+        if (/(^|\.)(facebook\.com|fb\.com)$/.test(host)) matched = true;
+      } catch (e) { /* ignore */ }
+    }
+    try {
+      if (matched && window.sessionStorage) sessionStorage.setItem(FB_REF_KEY, "1");
+      else if (window.sessionStorage && sessionStorage.getItem(FB_REF_KEY) === "1") matched = true;
+    } catch (e) { /* ignore */ }
+    return matched;
+  })();
+
   (function addCampaignTokens() {
     var PROVIDER_TOKEN = "129105815";
     var GHOSTLAB_APP_IDS = ["6791637317", "6814995715", "6814905065", "6829826059", "6829851073", "6832658935", "6841075846"];
     var PAGE_TOKENS = {
-      "": "site-home", "index": "site-home", "apps": "site-apps",
+      "": "site-home", "index": "site-home", "apps": "site-apps", "fb": "facebook-page",
       "dead-channel": "site-dead-channel", "spirit-detector": "site-spirit-detector",
       "spirit-vision": "site-spirit-vision", "gridsight": "site-gridsight", "demon-box": "site-demon-box",
       "mystic": "site-mystic",
       "ghostlab-vs-ghosttube": "site-compare", "spirit-box-apps": "site-compare"
     };
     var page = (window.location.pathname || "").replace(/^.*\//, "").replace(/\.html$/, "");
-    var ct = PAGE_TOKENS[page] || "site-other";
+    var ct = isFacebookVisit ? "facebook-site" : (PAGE_TOKENS[page] || "site-other");
     document.querySelectorAll("a[href*='apps.apple.com']").forEach(function (a) {
       try {
         var url = new URL(a.getAttribute("href"), window.location.href);
         var id = (url.pathname.match(/\/id(\d+)/) || [])[1];
         if (!id || GHOSTLAB_APP_IDS.indexOf(id) < 0) return;
         url.searchParams.set("pt", PROVIDER_TOKEN);
-        url.searchParams.set("ct", ct);
+        var existingCt = url.searchParams.get("ct") || "";
+        if (!/^facebook-/.test(existingCt)) url.searchParams.set("ct", ct);
         url.searchParams.set("mt", "8");
         a.setAttribute("href", url.toString());
       } catch (e) { /* leave the link as it is */ }
@@ -384,6 +406,19 @@
     a.setAttribute("target", "_blank");
     a.setAttribute("rel", "noopener noreferrer");
   });
+  if (isFacebookVisit) {
+    document.querySelectorAll("a[href*='play.google.com']").forEach(function (a) {
+      try {
+        var url = new URL(a.getAttribute("href"), window.location.href);
+        var pkg = url.searchParams.get("id") || "";
+        if (pkg.indexOf("com.adkcyber.ghostlab") !== 0) return;
+        if (!url.searchParams.get("referrer")) {
+          url.searchParams.set("referrer", "utm_source=facebook&utm_medium=site");
+          a.setAttribute("href", url.toString());
+        }
+      } catch (e) { /* leave the link as it is */ }
+    });
+  }
 
   // Click-to-load YouTube facade (privacy: no embed until user activates)
   try {
