@@ -126,22 +126,23 @@
     }
     .sv-qr {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      max-width: 420px;
-      margin: 0 auto;
-      text-align: left;
+      gap: 14px 18px;
+      max-width: 520px;
+      margin: 26px auto 0;
     }
+    .sv-qr figure { margin: 0; text-align: center; }
     .sv-qr img {
-      flex: 0 0 auto;
       width: 112px;
       height: 112px;
       border-radius: 10px;
       background: #fff;
       border: 2px solid rgba(255, 255, 255, 0.12);
     }
-    .sv-qr figcaption { font-size: 0.85rem; color: var(--muted); }
+    .sv-qr figcaption { margin-top: 6px; font-size: 0.78rem; color: var(--muted); }
+    .sv-qr p { flex: 1 1 180px; max-width: 220px; margin: 0; text-align: left; font-size: 0.85rem; color: var(--muted); }
     /* The site-wide Quiet Hours strip talks about asking questions, which this app has no part in. */
     .quiet-banner { display: none; }
     .sv-hero-shot img { aspect-ratio: auto; }
@@ -390,10 +391,17 @@
             </a>
             <a class="btn btn-ghost" href="privacy-spiritvision.html">Privacy policy</a>
           </div>
-          <figure class="sv-qr">
-            <img src="assets/store/qr/spiritvision-app-store.svg?v=20261106-sv" width="128" height="128" alt="QR code for GhostLab: Spirit Vision on the App Store" loading="lazy" />
-            <figcaption>Reading this on a computer? Point your phone camera at the code and the App Store opens.</figcaption>
-          </figure>
+          <div class="sv-qr">
+            <figure>
+              <img src="assets/store/qr/spiritvision-app-store.svg?v=20261106-sv" width="128" height="128" alt="QR code for GhostLab: Spirit Vision on the App Store" loading="lazy" />
+              <figcaption>App Store</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/store/qr/spiritvision-google-play.svg?v=20261205-svqr" width="128" height="128" alt="QR code for GhostLab: Spirit Vision on Google Play" loading="lazy" />
+              <figcaption>Google Play</figcaption>
+            </figure>
+            <p>Reading this on a computer? Point your phone camera at a code and the store opens.</p>
+          </div>
         </div>
       </section>
 
