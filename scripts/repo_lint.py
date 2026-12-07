@@ -142,8 +142,7 @@ def main() -> int:
     violations.extend(check_tracked_secrets(ROOT))
     violations.extend(check_ratings_sync(ROOT))
     violations.extend(check_site_invariants(ROOT))
-    if "--check-root-docs" in sys.argv:
-        violations.extend(check_root_docs(ROOT))
+    violations.extend(check_root_docs(ROOT))
     if violations:
         print(f"repo_lint FAILED ({len(violations)} violations):")
         for v in violations:
