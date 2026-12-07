@@ -1,0 +1,20 @@
+name: Repo Lints and Ratings Sync
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run repo linter self-test and site invariants
+        run: |
+          python3 scripts/repo_lint.py --self-test
+          python3 scripts/repo_lint.py --check-root-docs
